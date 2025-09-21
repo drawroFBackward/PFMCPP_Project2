@@ -13,17 +13,13 @@ video: Chapter 2 - Part 3
  Purpose:  This project will teach you how to declare variables and free functions.  
  This will be the first project where the code you write will be compiled and you will be responsible for making sure it compiles before submitting it for review.
  
- 
  1) Write down the names of the 6 major primitive types available in C++  here:
- 
- 
- 
- 
- 
- 
- 
- 
- 
+ int
+ bool
+ char
+ float
+ double
+ unsigned int
  
 2) for each primitive type, write out 3 variable declarations inside the variableDeclaration() function on line 59.
     a) give each variable declaration an initial value
@@ -64,10 +60,15 @@ void variableDeclarations()
 {
     //example:
     int number = 2; //declaration of a variable named "number", that uses the primitive type 'int', and the variable's initial value is '2'
+    bool isTrue = true;
+    char letter = 'a';
+    float decimal = 1.1f;
+    double doubleDecimal = 1.1111;
+    unsigned int unsignedNumber = 1;
     
 
     
-    ignoreUnused(number); //passing each variable declared to the ignoreUnused() function
+    ignoreUnused(number, isTrue, letter, decimal, doubleDecimal, unsignedNumber); //passing each variable declared to the ignoreUnused() function
 }
 
 /*
@@ -84,10 +85,20 @@ bool rentACar(int rentalDuration, int carType = 0)  //function declaration with 
 /*
  1)
  */
+bool orderPizza(int numberOfPizzas, bool isDelivery = true)
+{
+    ignoreUnused(numberOfPizzas, isDelivery);
+    return {};
+}
 
 /*
  2)
  */
+int sum(int a, int b)
+{
+    ignoreUnused(a, b);
+    return {};
+}
 
 /*
  3)
@@ -141,8 +152,10 @@ int main()
     auto carRented = rentACar(6, 2); 
     
     //1)
+    auto pizzaOrdered = orderPizza(2, true);
     
     //2)
+    auto sumOfNumbers = sum(1, 2);
     
     //3)
     
@@ -161,7 +174,7 @@ int main()
     //10)
     
     
-    ignoreUnused(carRented);
+    ignoreUnused(carRented, pizzaOrdered, sumOfNumbers);
     std::cout << "good to go!" << std::endl;
     return 0;    
 }
