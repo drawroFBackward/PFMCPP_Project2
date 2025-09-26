@@ -13,17 +13,13 @@ video: Chapter 2 - Part 3
  Purpose:  This project will teach you how to declare variables and free functions.  
  This will be the first project where the code you write will be compiled and you will be responsible for making sure it compiles before submitting it for review.
  
- 
  1) Write down the names of the 6 major primitive types available in C++  here:
- 
- 
- 
- 
- 
- 
- 
- 
- 
+ int
+ bool
+ char
+ float
+ double
+ unsigned int
  
 2) for each primitive type, write out 3 variable declarations inside the variableDeclaration() function on line 59.
     a) give each variable declaration an initial value
@@ -64,10 +60,25 @@ void variableDeclarations()
 {
     //example:
     int number = 2; //declaration of a variable named "number", that uses the primitive type 'int', and the variable's initial value is '2'
+    bool isTrue = true;
+    bool happy = false;
+    bool playSound = true;
+    char letter = 'a';
+    char note = 'c';
+    char grade = 'A';
+    float decimal = 1.1f;
+    float frequency = 440.0f;
+    float temperature = 98.6f;
+    double population = 7.9e9;
+    double speedOfLight = 2.998e8;
+    double pi = 3.14159265358979323846;
+    unsigned int unsignedNumber = 1;
+    unsigned int age = 25;
+    unsigned int year = 2025;
     
 
     
-    ignoreUnused(number); //passing each variable declared to the ignoreUnused() function
+    ignoreUnused(number, isTrue, happy, playSound, letter, note, grade, decimal, frequency, temperature, population, speedOfLight, pi, unsignedNumber, age, year); //passing each variable declared to the ignoreUnused() function
 }
 
 /*
@@ -84,42 +95,85 @@ bool rentACar(int rentalDuration, int carType = 0)  //function declaration with 
 /*
  1)
  */
+void orderPizza(int numberOfPizzas, bool isDelivery = true)
+{
+    ignoreUnused(numberOfPizzas, isDelivery);
+}
 
 /*
  2)
  */
+int sum(int a, int b)
+{
+    ignoreUnused(a, b);
+    return {};
+}
 
 /*
  3)
  */
+bool isHigherThan(int a, int b)
+{
+    ignoreUnused(a, b);
+    return {};
+}
 
 /*
  4)
  */
+void answerMCQ(char answer, int questionNumber = 1)
+{
+    ignoreUnused(answer, questionNumber);
+}
 
 /*
  5)
  */
+double estimatedPopulation(int year, int growthRate, double currentPopulation = 7.9e9)
+{
+    ignoreUnused(year, growthRate, currentPopulation);
+    return {};
+}
 
 /*
  6)
  */
+unsigned int calculateMass(unsigned int volume, unsigned int density)
+{
+    ignoreUnused(volume, density);
+    return {};
+}
 
 /*
  7)
  */
+float areaOfCircle(float radius)
+{
+    ignoreUnused(radius);
+    return {};
+}
 
 /*
  8)
  */
+void playSound(float frequency, int duration)
+{
+    ignoreUnused(frequency, duration);
+}
 
 /*
  9)
  */
+bool isPrime(int number)
+{
+    ignoreUnused(number);
+    return {};
+}
 
 /*
  10)
  */
+void finishAssignment(){}
 
 /*
  MAKE SURE YOU ARE NOT ON THE MASTER BRANCH
@@ -141,27 +195,37 @@ int main()
     auto carRented = rentACar(6, 2); 
     
     //1)
+    orderPizza(2, true);
     
     //2)
+    auto sumOfNumbers = sum(1, 2);
     
     //3)
+    auto isHigher = isHigherThan(1, 2);
     
     //4)
+    answerMCQ('A', 1);
     
     //5)
+    auto estimatedPop = estimatedPopulation(2025, 1, 7.9e9);
     
     //6)
+    auto mass = calculateMass(1, 1);
     
     //7)
+    auto area = areaOfCircle(1.0f);
     
     //8)
+    playSound(440.0f, 1);
     
     //9)
+    auto isPrimeNumber = isPrime(2);
     
     //10)
+    finishAssignment();
     
     
-    ignoreUnused(carRented);
+    ignoreUnused(carRented, sumOfNumbers, isHigher, estimatedPop, mass, area, isPrimeNumber);
     std::cout << "good to go!" << std::endl;
     return 0;    
 }
